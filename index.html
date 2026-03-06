@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vercel: Build and deploy the best web experiences</title>
+    <!-- Use Inter font to mimic Geist for this demo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar border-b">
+        <div class="nav-container">
+            <div class="nav-left">
+                <svg aria-label="Vercel Logo" fill="var(--fg-primary)" viewBox="0 0 75 65" height="22" width="28">
+                    <path d="M37.59.25l36.95 64H.64l36.95-64z"></path>
+                </svg>
+                <div class="logo-text">Vercel</div>
+            </div>
+
+            <div class="nav-links">
+                <div class="nav-item group">
+                    Products
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                    <div class="dropdown">
+                        <div class="dropdown-grid">
+                            <div class="dropdown-col">
+                                <div class="dropdown-heading">AI Cloud</div>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">v0</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">v0</div>
+                                        <div class="dropdown-desc">Build applications with AI</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">📦</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">AI SDK</div>
+                                        <div class="dropdown-desc">The AI Toolkit for TypeScript</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">✨</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">AI Gateway</div>
+                                        <div class="dropdown-desc">One endpoint, all your models</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🤖</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Vercel Agent</div>
+                                        <div class="dropdown-desc">An agent that knows your stack</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🧱</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Sandbox</div>
+                                        <div class="dropdown-desc">AI workflows in live environments</div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="dropdown-col">
+                                <div class="dropdown-heading">Core Platform</div>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">⚙️</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">CI/CD</div>
+                                        <div class="dropdown-desc">Helping teams ship 6x faster</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🌐</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Content Delivery</div>
+                                        <div class="dropdown-desc">Fast, scalable, and reliable</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">⚡</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Fluid Compute</div>
+                                        <div class="dropdown-desc">Servers, in serverless form</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">📊</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Observability</div>
+                                        <div class="dropdown-desc">Trace every step</div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="dropdown-col">
+                                <div class="dropdown-heading">Security</div>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🛡️</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Bot Management</div>
+                                        <div class="dropdown-desc">Scalable bot protection</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">👁️</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">BotID</div>
+                                        <div class="dropdown-desc">Invisible CAPTCHA</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🔒</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Platform Security</div>
+                                        <div class="dropdown-desc">DDoS Protection, Firewall</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🧱</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Web Application Firewall</div>
+                                        <div class="dropdown-desc">Granular, custom protection</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item group active">
+                    Resources
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" class="rotate-180" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                    <div class="dropdown">
+                        <div class="dropdown-grid">
+                            <div class="dropdown-col">
+                                <div class="dropdown-heading">Company</div>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">👥</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Customers</div>
+                                        <div class="dropdown-desc">Trusted by the best teams</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">✍️</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Blog</div>
+                                        <div class="dropdown-desc">The latest posts and changes</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">📝</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Changelog</div>
+                                        <div class="dropdown-desc">See what shipped</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">📰</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Press</div>
+                                        <div class="dropdown-desc">Read the latest news</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">📅</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Events</div>
+                                        <div class="dropdown-desc">Join us at an event</div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="dropdown-col">
+                                <div class="dropdown-heading">Learn</div>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">📖</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Docs</div>
+                                        <div class="dropdown-desc">Vercel documentation</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🎓</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Academy</div>
+                                        <div class="dropdown-desc">Linear courses to level up</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">📚</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Knowledge Base</div>
+                                        <div class="dropdown-desc">Find help quickly</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">💬</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Community</div>
+                                        <div class="dropdown-desc">Join the conversation</div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="dropdown-col">
+                                <div class="dropdown-heading">Open Source</div>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">N</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Next.js</div>
+                                        <div class="dropdown-desc">The native Next.js platform</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">⛰️</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Nuxt</div>
+                                        <div class="dropdown-desc">The progressive web framework</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">S</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Svelte</div>
+                                        <div class="dropdown-desc">The web's efficient UI framework</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">⭕</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Turborepo</div>
+                                        <div class="dropdown-desc">Speed with Enterprise scale</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item group">
+                    Solutions
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                    <div class="dropdown">
+                        <div class="dropdown-grid">
+                            <div class="dropdown-col">
+                                <div class="dropdown-heading">Use Cases</div>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">✨</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">AI Apps</div>
+                                        <div class="dropdown-desc">Deploy at the speed of AI</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🛒</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Composable Commerce</div>
+                                        <div class="dropdown-desc">Power storefronts that convert</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">📈</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Marketing Sites</div>
+                                        <div class="dropdown-desc">Launch campaigns fast</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🏢</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Multi-tenant Platforms</div>
+                                        <div class="dropdown-desc">Scale apps with one codebase</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">💻</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Web Apps</div>
+                                        <div class="dropdown-desc">Ship features, not infrastructure</div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="dropdown-col">
+                                <div class="dropdown-heading">Tools</div>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🧩</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Marketplace</div>
+                                        <div class="dropdown-desc">Extend and automate workflows</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">📋</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Templates</div>
+                                        <div class="dropdown-desc">Jumpstart app development</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🤝</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Partner Finder</div>
+                                        <div class="dropdown-desc">Get help from solution partners</div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="dropdown-col">
+                                <div class="dropdown-heading">Users</div>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🔧</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Platform Engineers</div>
+                                        <div class="dropdown-desc">Automate away repetition</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <div class="dropdown-icon">🎨</div>
+                                    <div class="dropdown-text">
+                                        <div class="dropdown-title">Design Engineers</div>
+                                        <div class="dropdown-desc">Deploy for every idea</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" class="nav-item">Enterprise</a>
+                <a href="#" class="nav-item">Pricing</a>
+            </div>
+
+            <div class="nav-right">
+                <a href="#" class="btn btn-secondary">Log In</a>
+                <a href="#" class="btn btn-secondary border">Ask AI</a>
+                <a href="#" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="ai-cloud-hero border-b">
+            <div class="ai-cloud-inner">
+                <div class="ai-cloud-copy">
+                    <span class="eyebrow">AI Cloud</span>
+                    <h1>Build and deploy on the AI Cloud.</h1>
+                    <p>Vercel provides the developer tools and cloud infrastructure to build, scale, and secure a faster, more personalized web.</p>
+                    <div class="hero-actions">
+                        <a href="#" class="btn btn-primary btn-hero-start">
+                            <span class="btn-triangle-icon">
+                                <svg aria-hidden="true" viewBox="0 0 75 65">
+                                    <path d="M37.59.25l36.95 64H.64l36.95-64z"></path>
+                                </svg>
+                            </span>
+                            <span>Start Deploying</span>
+                        </a>
+                        <a href="#" class="btn btn-secondary border">Get a Demo</a>
+                    </div>
+                </div>
+                <div class="ai-cloud-visual">
+                    <div class="pyramid-wrapper">
+                        <div class="pyramid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid-container border-x">
+            <div class="crosshair-nw">+</div>
+
+            <section class="hero border-b">
+                <div class="hero-left">
+                    <h1>The complete<br>platform to build<br>the web.</h1>
+                </div>
+                <div class="hero-right">
+                    <p>Your team's toolkit to stop configuring and start innovating. Securely build, deploy, and scale
+                        the best web experiences with Vercel.</p>
+                    <div class="hero-actions">
+                        <a href="#" class="btn btn-primary">Get a demo</a>
+                        <a href="#" class="btn btn-secondary border">Explore the Product</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="trusted border-b">
+                <p class="trusted-text">Trusted by the best enterprise teams</p>
+                <div class="logos">
+                    <!-- Placeholder logos with text to represent the enterprise brands -->
+                    <h2 class="logo-placeholder" style="font-family: serif; font-style: italic;">Johnson&Johnson</h2>
+                    <h2 class="logo-placeholder" style="font-weight: 700;">mercado libre</h2>
+                    <h2 class="logo-placeholder" style="font-style: italic;">Callaway</h2>
+                    <h2 class="logo-placeholder" style="letter-spacing: 2px;">UNITED</h2>
+                    <h2 class="logo-placeholder" style="font-weight: 900;">StanleyBlack&Decker</h2>
+                </div>
+            </section>
+
+            <section class="workflow">
+                <div class="workflow-header">
+                    <h2>Develop with your favorite tools</h2>
+                    <p>Vercel seamlessly integrates with GitHub, GitLab, and Bitbucket. Import your repository and we'll
+                        automatically detect your framework.</p>
+                </div>
+
+                <div class="framework-marquee border-y">
+                    <div class="marquee-content">
+                        <div class="framework-item"><span class="icon">N</span> Next.js</div>
+                        <div class="framework-item"><span class="icon">⚛</span> React</div>
+                        <div class="framework-item"><span class="icon">S</span> Svelte</div>
+                        <div class="framework-item"><span class="icon">⛰️</span> Nuxt</div>
+                        <div class="framework-item"><span class="icon">V</span> Vue</div>
+                        <div class="framework-item"><span class="icon">A</span> Angular</div>
+                        <!-- duplicate for seamless scroll -->
+                        <div class="framework-item" aria-hidden="true"><span class="icon">N</span> Next.js</div>
+                        <div class="framework-item" aria-hidden="true"><span class="icon">⚛</span> React</div>
+                        <div class="framework-item" aria-hidden="true"><span class="icon">S</span> Svelte</div>
+                        <div class="framework-item" aria-hidden="true"><span class="icon">⛰️</span> Nuxt</div>
+                        <div class="framework-item" aria-hidden="true"><span class="icon">V</span> Vue</div>
+                        <div class="framework-item" aria-hidden="true"><span class="icon">A</span> Angular</div>
+                    </div>
+                </div>
+
+                <div class="bento-grid">
+                    <div class="bento-card develop">
+                        <div class="card-header">
+                            <div class="card-icon">1</div>
+                            <h3>Develop</h3>
+                        </div>
+                        <p>Build with the framework of your choice and connect from your Git repository.</p>
+                        <div class="card-visual">
+                            <div class="code-window">
+                                <div class="window-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <pre><code><span class="sh-prompt">~</span> git commit -m "feat: amazing"
+<span class="sh-prompt">~</span> git push origin main
+<span class="sh-success">✓</span> Deployed to production</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-card preview">
+                        <div class="card-header">
+                            <div class="card-icon">2</div>
+                            <h3>Preview</h3>
+                        </div>
+                        <p>Collaborate with your team using preview deployments for every pull request.</p>
+                        <div class="card-visual">
+                            <div class="comment-bubble">
+                                <span class="avatar">A</span>
+                                <div class="bubble-text">Looks great! Ready to merge.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-card ship">
+                        <div class="card-header">
+                            <div class="card-icon">3</div>
+                            <h3>Ship</h3>
+                        </div>
+                        <p>Deploy to our global edge network and scale automatically.</p>
+                        <div class="card-visual">
+                            <div class="globe-placeholder">
+                                <div class="pulse"></div>
+                                <div class="globe-lines"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ai-section border-t">
+                <div class="ai-content">
+                    <span class="badge">Vercel AI</span>
+                    <h2>Build AI apps natively.</h2>
+                    <p>From v0 generating code to AI SDK streaming responses, Vercel gives you the complete toolkit for
+                        building the next generation of applications.</p>
+                    <a href="#" class="btn btn-secondary border">Explore AI Toolkit</a>
+                </div>
+                <div class="ai-visual">
+                    <div class="ai-chat">
+                        <div class="chat-message user">Create a pricing table using React and Tailwind CSS.</div>
+                        <div class="chat-message ai">
+                            <div class="typing-indicator"><span></span><span></span><span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer border-t">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-heading">Products</div>
+                    <a href="#">AI</a>
+                    <a href="#">Enterprise</a>
+                    <a href="#">Fluid Compute</a>
+                    <a href="#">Next.js</a>
+                    <a href="#">Observability</a>
+                    <a href="#">Previews</a>
+                    <a href="#">Rendering</a>
+                    <a href="#">Security</a>
+                    <a href="#">v0</a>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-heading">Resources</div>
+                    <a href="#">Docs</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Changelog</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Customers</a>
+                    <a href="#">Guides</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Integrations</a>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-heading">Company</div>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Partners</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-heading">Social</div>
+                    <a href="#">GitHub</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-logo">
+                    <svg aria-label="Vercel Logo" fill="var(--fg-primary)" viewBox="0 0 75 65" height="18" width="22">
+                        <path d="M37.59.25l36.95 64H.64l36.95-64z"></path>
+                    </svg>
+                    <span>© 2026 Vercel Inc.</span>
+                </div>
+                <div class="footer-status">
+                    <span class="status-dot"></span>
+                    <span>All systems normal</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
